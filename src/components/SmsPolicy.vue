@@ -1,6 +1,6 @@
 <template>
-  <section class="policy">
-    <h2>SMS Terms &amp; Privacy Policy</h2>
+  <section class="policy wrap" aria-labelledby="policy-title">
+    <h1 id="policy-title">SMS terms &amp; privacy policy</h1>
     <p class="updated">Last updated: December 4, 2026</p>
 
     <h3>Who we are</h3>
@@ -55,31 +55,20 @@
 
 <style scoped>
 .policy {
-  max-width: 800px;
-  margin: 2rem auto;
-  padding: 1.5rem;
-  color: #232b2b;
-  line-height: 1.55;
+  padding-top: clamp(2.5rem, 7vw, 5rem);
 }
-h2, h3 {
-  color: #2d7a59;
+.policy > * { max-width: 68ch; }
+h1 {
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
 }
+.updated { color: var(--muted); margin-top: 0.75rem; }
 h3 {
-  margin: 1.4rem 0 0.4rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin: 2.25rem 0 0.6rem;
 }
-.updated {
-  color: #666;
-  font-size: 0.95rem;
-}
-a {
-  color: #42b983;
-}
-ul {
-  padding-left: 1.2rem;
-}
-@media (max-width: 600px) {
-  .policy {
-    padding: 0.5rem;
-  }
-}
+ul { padding-left: 1.2rem; margin: 0 0 1em; }
+li { margin: 0.2rem 0; }
 </style>
