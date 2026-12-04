@@ -4,8 +4,9 @@
       <a class="brand" href="#top">Antoine Calmettes</a>
       <nav aria-label="Main">
         <a href="#about">About</a>
+        <a href="#ai">AI</a>
+        <a href="#experience">Experience</a>
         <a href="#skills">Skills</a>
-        <a href="#work">Work</a>
         <a href="#contact">Contact</a>
       </nav>
     </div>

@@ -16,8 +16,9 @@ I have been a developer since 2019, with solid experience building web applicati
 
 A single scrolling page:
 - **About**: background and what I work on
-- **Skills**: back end, front end, quality and delivery, ways of working
-- **Work**: selected projects
+- **AI engineering**: how I build and use AI agents
+- **Experience**: where I have worked, as a timeline
+- **Skills**: languages, back end, data, front end, AI, quality and delivery
 - **Contact**: email, phone, LinkedIn and GitHub
 
 Plus an [SMS terms & privacy policy](https://mon-portfolio-vue.vercel.app/#sms-policy) page for my business phone number.

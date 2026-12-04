@@ -11,8 +11,8 @@
           >{{ ch }}</span></span>
         </h1>
         <p class="lead">
-          Full Stack Developer. I build REST APIs with Symfony and Node.js,
-          and the Vue.js, React and Angular interfaces that use them.
+          Full Stack Developer since 2019. I ship production TypeScript and PHP systems end to end,
+          and I run my day with AI agents I built myself.
         </p>
         <div class="actions">
           <a class="btn primary" href="mailto:antoine.calmettes.pro@gmail.com">Email me</a>
@@ -27,14 +27,50 @@
       <h2 id="about-title">About</h2>
       <div class="body">
         <p>
-          Since 2019, I have worked as a Full Stack Developer for companies across a range of industries.
-          I specialize in the Symfony framework and in JavaScript, with React.js, Angular and Vue.js.
+          I have built web applications since 2019, first with Symfony and PHP, then across the whole
+          JavaScript and TypeScript stack: Node.js APIs, React, Vue.js and Angular interfaces, PostgreSQL
+          and the CI that keeps them honest.
         </p>
         <p>
-          I work on the whole project: the database, the API, the interface and the deployment, plus the
-          conversations with clients that decide what gets built.
+          I work on production systems where a wrong number has a real cost, and that shaped how I
+          build: guarantees in the database, tests against a real database, and code a reviewer can
+          verify line by line.
         </p>
+        <ul class="facts">
+          <li><strong>7 yrs</strong> building web applications, from database to interface</li>
+          <li><strong>4</strong> production codebases maintained in parallel</li>
+          <li><strong>Daily</strong> AI agents in my workflow, built and tuned by me</li>
+        </ul>
       </div>
+    </section>
+
+    <section id="ai" class="section wrap" aria-labelledby="ai-title">
+      <h2 id="ai-title">AI engineering</h2>
+      <div class="body">
+        <p>
+          I use AI as an engineering tool, with the same rigor as the rest of the stack. The agent does
+          the legwork; I keep the judgment, the review and the final say.
+        </p>
+        <div class="ai-grid">
+          <article v-for="item in aiWork" :key="item.title" class="ai-item">
+            <h3>{{ item.title }}</h3>
+            <p>{{ item.text }}</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience" class="section wrap" aria-labelledby="experience-title">
+      <h2 id="experience-title">Experience</h2>
+      <ol class="timeline">
+        <li v-for="job in experience" :key="job.when">
+          <p class="when">{{ job.when }}</p>
+          <div>
+            <h3>{{ job.title }}</h3>
+            <p>{{ job.text }}</p>
+          </div>
+        </li>
+      </ol>
     </section>
 
     <section id="skills" class="section wrap" aria-labelledby="skills-title">
@@ -49,20 +85,6 @@
       </div>
     </section>
 
-    <section id="work" class="section wrap" aria-labelledby="work-title">
-      <h2 id="work-title">Work</h2>
-      <div class="body">
-        <article class="project">
-          <h3><a href="https://github.com/AntoineCalmettes/mon-portfolio-vue" target="_blank" rel="noopener">This portfolio</a></h3>
-          <p>A single-page site built with Vue 3 and Vite, deployed on Vercel. The source is on GitHub.</p>
-          <p class="stack">Vue.js, Vite, CSS</p>
-        </article>
-        <p class="note">
-          Most of my professional work lives in private company codebases. Ask me about it and I will
-          walk you through the projects I can talk about.
-        </p>
-      </div>
-    </section>
 
     <section id="contact" class="section wrap" aria-labelledby="contact-title">
       <h2 id="contact-title">Contact</h2>
@@ -97,31 +119,72 @@ async function copyEmail() {
   }
 }
 
+const aiWork = [
+  {
+    title: 'Agents that run the routine',
+    text: 'Custom Claude Code skills read Slack and Linear each morning, build the day plan, shepherd pull requests through CI and review, and write the end-of-day report.',
+  },
+  {
+    title: 'Tools wired through MCP',
+    text: 'Agents work directly in Linear, Slack, GitHub, Vercel and a shared team knowledge base, with explicit rules on what they may write and what stays human.',
+  },
+  {
+    title: 'Human in the loop by design',
+    text: 'Automation prepares, a governed rules engine checks, a person decides. I design workflows where the irreversible step always stays human.',
+  },
+  {
+    title: 'Guardrails, not vibes',
+    text: 'Secret scanning before every push, CI that labels each failing test as a known flake or a new failure, and review on every change an agent writes.',
+  },
+]
+
+const experience = [
+  {
+    when: '2026 to now',
+    title: 'Full Stack Developer, remote',
+    text: 'Production TypeScript platforms: Node.js APIs, React and Next.js interfaces, PostgreSQL, browser extensions, payments, with AI agents built into the delivery.',
+  },
+  {
+    when: '2019 to 2026',
+    title: 'Full Stack Developer',
+    text: 'REST APIs with Symfony and Laravel, Node.js microservices, Vue.js, React and Angular front ends for companies across many industries.',
+  },
+]
+
 const skills = [
+  {
+    title: 'Languages',
+    items: ['TypeScript and JavaScript', 'PHP 7 and 8', 'SQL'],
+  },
   {
     title: 'Back end',
     items: [
-      'REST APIs with Symfony 4+, Doctrine and PHP 7+',
-      'Laravel',
-      'Microservices with Node.js and MongoDB',
-      'MySQL and Oracle database design and administration',
+      'Node.js with Express, Bun with Elysia',
+      'Symfony 4+ with Doctrine, Laravel',
+      'REST API design, OpenAPI, Zod and TypeBox contracts',
+      'Payments and third-party API integrations',
     ],
   },
   {
+    title: 'Data',
+    items: ['PostgreSQL, MySQL, Oracle, MongoDB', 'Prisma and Doctrine ORMs', 'Redis', 'Locking, transactions and query plans'],
+  },
+  {
     title: 'Front end',
+    items: ['React, Next.js, Vue.js, Angular', 'Tailwind CSS and Radix UI', 'Chrome extensions (Manifest V3), Electron'],
+  },
+  {
+    title: 'AI',
     items: [
-      'Vue.js, React.js and Angular',
-      'TypeScript and JavaScript',
-      'Web service and third-party API integration',
+      'Claude Code agents, custom skills and subagents',
+      'MCP integrations',
+      'LLM APIs: Anthropic, OpenAI, AWS Bedrock',
+      'Human-in-the-loop workflow design',
     ],
   },
   {
     title: 'Quality and delivery',
-    items: ['Unit and functional testing', 'CI/CD pipelines with Docker'],
-  },
-  {
-    title: 'Ways of working',
-    items: ['Object-oriented programming and UML modeling', 'Client relations and feedback management'],
+    items: ['Vitest, PHPUnit, Playwright end-to-end', 'GitHub Actions CI, Docker', 'Vercel, Railway, AWS', 'Secret scanning with gitleaks'],
   },
 ]
 </script>
@@ -199,8 +262,8 @@ h1 {
 /* Skills */
 .skills {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 2.25rem 3rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.25rem 2.5rem;
 }
 .group h3 {
   font-size: 1.1rem;
@@ -213,12 +276,32 @@ h1 {
 .group ul { list-style: none; margin: 0; padding: 0; }
 .group li { padding: 0.25rem 0; color: var(--ink); }
 
-/* Work */
-.project h3 { font-size: 1.3rem; margin-bottom: 0.5rem; }
-.project h3 a { color: var(--ink); }
-.project h3 a:hover { color: var(--pine); }
-.stack { color: var(--muted); font-size: 0.92rem; }
-.note { margin-top: 1.75rem; color: var(--muted); }
+/* About facts */
+.facts { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; gap: 0.9rem; }
+.facts li { display: flex; align-items: baseline; gap: 1rem; color: var(--muted); }
+.facts strong {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--pine);
+  min-width: 5.5ch;
+}
+
+/* AI */
+.ai-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem 2.5rem; margin-top: 2rem; }
+.ai-item { border-left: 2px solid var(--amber); padding-left: 1.1rem; }
+.ai-item h3 { font-size: 1.1rem; margin-bottom: 0.4rem; }
+.ai-item p { margin: 0; color: var(--muted); font-size: 0.97rem; }
+#ai .body { max-width: 72ch; }
+
+/* Experience: a real sequence, so a timeline */
+.timeline { list-style: none; margin: 0; padding: 0; display: grid; gap: 2rem; max-width: 72ch; }
+.timeline li { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 1.5rem; }
+.when { margin: 0.2rem 0 0; color: var(--pine); font-weight: 600; font-size: 0.95rem; }
+.timeline h3 { font-size: 1.15rem; margin-bottom: 0.35rem; }
+.timeline p { margin: 0; }
+.timeline li p:not(.when) { color: var(--muted); }
+
 
 /* Contact */
 .email {
@@ -263,6 +346,7 @@ h1 {
   .section { grid-template-columns: 1fr; }
 }
 @media (max-width: 560px) {
-  .skills { grid-template-columns: 1fr; gap: 1.75rem; }
+  .skills, .ai-grid { grid-template-columns: 1fr; gap: 1.75rem; }
+  .timeline li { grid-template-columns: 1fr; gap: 0.3rem; }
 }
 </style>
