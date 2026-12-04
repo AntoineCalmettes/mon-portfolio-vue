@@ -51,7 +51,7 @@ const endpoints = {
     focus: ['TypeScript', 'APIs', 'AI agents'],
     backend: ['Symfony', 'PHP', 'Node.js'],
     frontend: ['Vue.js', 'React', 'Angular'],
-    location: 'France',
+    location: 'Marseille, France',
   },
   skills: {
     languages: ['TypeScript', 'PHP', 'SQL'],

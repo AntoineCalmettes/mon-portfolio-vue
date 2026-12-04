@@ -44,9 +44,9 @@ onBeforeUnmount(() => {
   position: sticky;
   top: 0;
   z-index: 10;
-  background: color-mix(in srgb, var(--paper) 88%, transparent);
-  backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--line);
+  background: rgba(13, 23, 20, 0.94);
+  backdrop-filter: blur(12px) saturate(1.4);
+  border-bottom: 1px solid rgba(238, 243, 240, 0.1);
 }
 .bar {
   display: flex;
@@ -59,17 +59,18 @@ onBeforeUnmount(() => {
   font-family: var(--font-display);
   font-weight: 700;
   font-size: 1.1rem;
-  color: var(--ink);
+  color: #EEF3F0;
   text-decoration: none;
 }
 nav { display: flex; gap: clamp(0.9rem, 3vw, 2rem); }
 nav a {
-  color: var(--muted);
+  color: #A3B4AC;
   text-decoration: none;
   font-weight: 500;
   font-size: 0.95rem;
 }
-nav a:hover { color: var(--ink); }
+nav a:hover { color: #EEF3F0; }
+nav a:focus-visible, .brand:focus-visible { outline-color: var(--amber); }
 .progress {
   position: absolute;
   left: 0;

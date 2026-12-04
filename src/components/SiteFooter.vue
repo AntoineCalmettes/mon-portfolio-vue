@@ -16,7 +16,6 @@
 
 <style scoped>
 .site-footer {
-  border-top: 1px solid var(--line);
   margin-top: 4rem;
   padding: 2rem 0 2.5rem;
   color: var(--muted);
