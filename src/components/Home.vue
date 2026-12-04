@@ -81,13 +81,7 @@
 
     <section id="experience" class="section wrap" aria-labelledby="experience-title">
       <h2 id="experience-title">Experience</h2>
-      <ol class="timeline">
-        <li v-for="job in experience" :key="job.when">
-          <p class="when">{{ job.when }}</p>
-          <h3>{{ job.title }}</h3>
-          <p class="what">{{ job.text }}</p>
-        </li>
-      </ol>
+      <ExperienceTimeline />
     </section>
 
     <section id="skills" class="section wrap" aria-labelledby="skills-title">
@@ -124,6 +118,7 @@
 <script setup>
 import { ref } from 'vue'
 import ApiConsole from './ApiConsole.vue'
+import ExperienceTimeline from './ExperienceTimeline.vue'
 
 const copied = ref(false)
 async function copyEmail() {
@@ -152,19 +147,6 @@ const aiWork = [
   {
     title: 'Guardrails, not vibes',
     text: 'Secret scanning before every push, CI that labels each failing test as a known flake or a new failure, and review on every change an agent writes.',
-  },
-]
-
-const experience = [
-  {
-    when: '2026 to now',
-    title: 'Full Stack Developer, remote',
-    text: 'Production TypeScript platforms: Node.js APIs, React and Next.js interfaces, PostgreSQL, browser extensions, payments, with AI agents built into the delivery.',
-  },
-  {
-    when: '2019 to 2026',
-    title: 'Full Stack Developer',
-    text: 'REST APIs with Symfony and Laravel, Node.js microservices, Vue.js, React and Angular front ends for companies across many industries.',
   },
 ]
 
@@ -368,30 +350,6 @@ h1 {
 .ai-item:hover { background: #12201B; }
 .ai-item h3 { font-size: 1.1rem; margin-bottom: 0.5rem; color: var(--amber); }
 .ai-item p { margin: 0; color: var(--n-muted); font-size: 0.97rem; }
-
-/* Experience: a real sequence, so a timeline */
-.timeline { list-style: none; margin: 0; padding: 0; max-width: 64ch; }
-.timeline li {
-  position: relative;
-  padding: 0 0 2.5rem 2rem;
-  border-left: 2px solid var(--line);
-}
-.timeline li:last-child { padding-bottom: 0; border-left-color: transparent; }
-.timeline li::before {
-  content: '';
-  position: absolute;
-  left: -7px;
-  top: 0.35rem;
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: var(--paper);
-  border: 2px solid var(--pine);
-}
-.timeline li:first-child::before { background: var(--amber); border-color: var(--amber); box-shadow: 0 0 0 5px color-mix(in srgb, var(--amber) 25%, transparent); }
-.when { margin: 0 0 0.2rem; color: var(--pine); font-weight: 600; font-size: 0.92rem; }
-.timeline h3 { font-size: 1.2rem; margin-bottom: 0.4rem; }
-.what { margin: 0; color: var(--muted); }
 
 /* Skills as chips */
 .skills {
