@@ -7,6 +7,8 @@
   --pine: #1D5845;
   --pine-deep: #123A2E;
   --amber: #E2A33A;
+  --panel: #123A2E;
+  --on-pine: #FFFFFF;
 
   --font-display: 'Bricolage Grotesque', 'Segoe UI', sans-serif;
   --font-body: 'IBM Plex Sans', 'Segoe UI', Roboto, Arial, sans-serif;
@@ -15,7 +17,7 @@
   --wrap: 1120px;
   --gutter: clamp(1rem, 4vw, 2.5rem);
 
-  color-scheme: light;
+  color-scheme: light dark;
   font-family: var(--font-body);
   font-size: 17px;
   line-height: 1.6;
@@ -26,7 +28,34 @@
   text-rendering: optimizeLegibility;
 }
 
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #111916;
+    --surface: #18221E;
+    --ink: #E4ECE8;
+    --muted: #98A8A1;
+    --line: #2A3833;
+    --pine: #79C7A3;
+    --pine-deep: #A3DCC2;
+    --panel: #0C2820;
+    --on-pine: #0B1512;
+  }
+}
+
 *, *::before, *::after { box-sizing: border-box; }
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 20;
+  padding: 0.6rem 1rem;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 8px;
+  font-weight: 600;
+}
+.skip-link:focus { top: 0.75rem; }
 
 html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
 
@@ -68,3 +97,4 @@ a:hover { color: var(--pine-deep); }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+main:focus { outline: none; }

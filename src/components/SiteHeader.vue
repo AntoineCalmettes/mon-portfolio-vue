@@ -49,7 +49,7 @@ nav a {
 nav a:hover { color: var(--ink); }
 
 @media (max-width: 560px) {
-  .brand { font-size: 1rem; }
-  nav a:first-child { display: none; }
+  .bar { flex-direction: column; align-items: flex-start; gap: 0.25rem; padding-top: 0.6rem; padding-bottom: 0.6rem; }
+  nav { gap: 1.1rem; }
 }
 </style>

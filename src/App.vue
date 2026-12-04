@@ -1,6 +1,7 @@
 <template>
+  <a class="skip-link" href="#main">Skip to content</a>
   <SiteHeader :page="page" />
-  <main id="main">
+  <main id="main" tabindex="-1">
     <SmsPolicy v-if="page === 'sms-policy'" />
     <Home v-else />
   </main>
@@ -23,7 +24,8 @@ window.addEventListener('hashchange', async () => {
   page.value = next
   if (!changed) return
   await nextTick()
-  const target = next === 'home' && document.querySelector(window.location.hash || '#top')
+  const hash = window.location.hash
+  const target = next === 'home' && hash.length > 1 && document.querySelector(hash)
   if (target) target.scrollIntoView()
   else window.scrollTo(0, 0)
 })

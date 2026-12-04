@@ -14,16 +14,29 @@ I have been a developer since 2019, with solid experience building web applicati
 
 ## 🚀 What's inside
 
-This portfolio presents:
-- My professional background, technical skills and soft skills
-- Projects I have built (coming soon)
-- My contact details and professional profiles
+A single scrolling page:
+- **About**: background and what I work on
+- **Skills**: back end, front end, quality and delivery, ways of working
+- **Work**: selected projects
+- **Contact**: email, phone, LinkedIn and GitHub
+
+Plus an [SMS terms & privacy policy](https://mon-portfolio-vue.vercel.app/#sms-policy) page for my business phone number.
+
+The site follows the system light or dark theme, works down to phone width, respects reduced motion, and has a skip link and visible keyboard focus.
 
 ## 🛠️ Tech stack
 
-- [Vue.js 3](https://vuejs.org/)
-- [Vite](https://vitejs.dev/)
-- HTML5 / CSS3 (responsive)
+- [Vue.js 3](https://vuejs.org/) and [Vite](https://vitejs.dev/), no UI library
+- Plain CSS with custom properties for the light and dark themes
+- Fonts: Bricolage Grotesque, IBM Plex Sans, JetBrains Mono (Google Fonts)
+- Deployed on Vercel
+
+## 💻 Run it locally
+
+```bash
+npm install
+npm run dev
+```
 
 ## 🌐 Contact
 

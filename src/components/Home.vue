@@ -72,7 +72,11 @@
     <section id="contact" class="section wrap" aria-labelledby="contact-title">
       <h2 id="contact-title">Contact</h2>
       <div class="body">
-        <a class="email" href="mailto:antoine.calmettes.pro@gmail.com">antoine.calmettes.pro@gmail.com</a>
+        <div class="email-row">
+          <a class="email" href="mailto:antoine.calmettes.pro@gmail.com">antoine.calmettes.pro@gmail.com</a>
+          <button type="button" class="copy" @click="copyEmail">{{ copied ? 'Copied' : 'Copy email' }}</button>
+          <span class="sr-only" aria-live="polite">{{ copied ? 'Email address copied' : '' }}</span>
+        </div>
         <dl class="channels">
           <div><dt>Phone</dt><dd><a href="tel:+33617180998">+33 6 17 18 09 98</a></dd></div>
           <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/antoine-calmettes/" target="_blank" rel="noopener">antoine-calmettes</a></dd></div>
@@ -84,6 +88,19 @@
 </template>
 
 <script setup>
+import { ref } from 'vue'
+
+const copied = ref(false)
+async function copyEmail() {
+  try {
+    await navigator.clipboard.writeText('antoine.calmettes.pro@gmail.com')
+    copied.value = true
+    setTimeout(() => { copied.value = false }, 2000)
+  } catch {
+    window.location.href = 'mailto:antoine.calmettes.pro@gmail.com'
+  }
+}
+
 const jsonLines = [
   { indent: '', value: '{', type: 'p' },
   { indent: '  ', key: 'name', value: '"Antoine Calmettes"', type: 's', comma: true },
@@ -157,13 +174,14 @@ h1 {
   text-decoration: none;
 }
 .btn:hover { background: var(--ink); color: var(--paper); }
-.btn.primary { background: var(--pine); border-color: var(--pine); color: #fff; }
-.btn.primary:hover { background: var(--pine-deep); border-color: var(--pine-deep); }
+.btn.primary { background: var(--pine); border-color: var(--pine); color: var(--on-pine); }
+.btn.primary:hover { background: var(--pine-deep); border-color: var(--pine-deep); color: var(--on-pine); }
 
 /* API response panel: the one loud element */
 .response {
   margin: 0;
-  background: var(--pine-deep);
+  background: var(--panel);
+  border: 1px solid color-mix(in srgb, var(--panel) 70%, var(--line));
   color: #DCE8E2;
   border-radius: 18px;
   padding: 1.4rem 1.5rem 1.6rem;
@@ -182,7 +200,10 @@ h1 {
   background: rgba(226, 163, 58, 0.16);
   color: var(--amber);
 }
-pre { margin: 0; overflow-x: auto; line-height: 1.7; }
+pre { margin: 0; white-space: pre-wrap; line-height: 1.7; }
+/* Wrapped JSON lines hang under their key instead of the left edge */
+.indent { display: none; }
+.line:not(:first-child):not(:last-child) { padding-left: 4ch; text-indent: -2ch; }
 .line {
   display: block;
   opacity: 0;
@@ -252,6 +273,24 @@ pre { margin: 0; overflow-x: auto; line-height: 1.7; }
   overflow-wrap: anywhere;
 }
 .email:hover { color: var(--pine); }
+.email-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; }
+.copy {
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  min-width: 7.5rem;
+}
+.copy:hover { border-color: var(--ink); }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
 .channels {
   display: flex;
   flex-wrap: wrap;
@@ -268,9 +307,5 @@ pre { margin: 0; overflow-x: auto; line-height: 1.7; }
 @media (max-width: 560px) {
   .skills { grid-template-columns: 1fr; gap: 1.75rem; }
   .response { padding: 1.1rem 1rem 1.2rem; }
-  pre { white-space: pre-wrap; }
-  .line { padding-left: 2ch; text-indent: -2ch; }
-  .indent { display: none; }
-  .line:not(:first-child):not(:last-child) { padding-left: 4ch; }
 }
 </style>
