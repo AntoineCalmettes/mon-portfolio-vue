@@ -30,7 +30,7 @@ const message = ref('')
 const sent = ref(false)
 
 function send() {
-  // Ici tu pourrais envoyer le message à une API ou un email
+  // TODO: send the message to an API or by email
   sent.value = true
   setTimeout(() => sent.value = false, 3000)
   name.value = email.value = message.value = ''

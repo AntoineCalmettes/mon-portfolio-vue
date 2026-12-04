@@ -1,9 +1,10 @@
 <template>
-  <Navbar @navigate="currentPage = $event" />
+  <Navbar />
   <main>
     <Home v-if="currentPage === 'home'" />
     <Projects v-else-if="currentPage === 'projects'" />
     <Contact v-else-if="currentPage === 'contact'" />
+    <SmsPolicy v-else-if="currentPage === 'sms-policy'" />
   </main>
 </template>
 
@@ -13,8 +14,16 @@ import Navbar from './components/Navbar.vue'
 import Home from './components/Home.vue'
 import Projects from './components/Projects.vue'
 import Contact from './components/Contact.vue'
+import SmsPolicy from './components/SmsPolicy.vue'
 
-const currentPage = ref('home')
+const pages = ['home', 'projects', 'contact', 'sms-policy']
+const fromHash = () => {
+  const page = window.location.hash.slice(1)
+  return pages.includes(page) ? page : 'home'
+}
+
+const currentPage = ref(fromHash())
+window.addEventListener('hashchange', () => { currentPage.value = fromHash() })
 </script>
 
 <style>
@@ -25,7 +34,7 @@ body {
   min-height: 100vh;
 }
 
-/* Centrage et style du contenu principal */
+/* Center and style the main content */
 main {
   padding: 2rem;
   max-width: 600px;
@@ -35,7 +44,7 @@ main {
   box-shadow: 0 2px 16px #0001;
 }
 
-/* Responsive pour mobile */
+/* Mobile layout */
 @media (max-width: 600px) {
   main {
     padding: 1rem;

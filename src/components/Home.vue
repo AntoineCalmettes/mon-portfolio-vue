@@ -3,21 +3,21 @@
     <div class="about-header">
       <img
         src="https://media.licdn.com/dms/image/v2/D4E03AQFN5V5qFgdRZA/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1669499484577?e=1752710400&v=beta&t=Ra9vF4DnU_XkA1WbROfwk4PRC013ym9kPdywgIsGsCg"
-        alt="Photo de profil" class="profile-pic" />
+        alt="Antoine Calmettes profile photo" class="profile-pic" />
       <div>
         <h1>Antoine Calmettes</h1>
-        <h2>À propos de moi</h2>
+        <h2>About me</h2>
         <p class="subtitle">
-          Développeur Full Stack
+          Full Stack Developer
         </p>
       </div>
     </div>
     <div class="about-main">
       <p>
         <span class="icon">💼</span>
-        <strong>Depuis 2019</strong>, je travaille en tant que développeur Full Stack dans plusieurs entreprises
-        et secteurs variés.
-        Je me suis spécialisé dans le framework <strong>Symfony 4+</strong> et <strong>JavaScript</strong>
+        <strong>Since 2019</strong>, I have worked as a Full Stack Developer for companies
+        across a range of industries.
+        I specialize in the <strong>Symfony 4+</strong> framework and <strong>JavaScript</strong>
         (React.js, Angular, Vue.js).
       </p>
       <div class="tech-logos">
@@ -40,18 +40,18 @@
       </div>
 
       <div class="skills-section">
-        <h3><span class="icon">🛠️</span> Compétences techniques</h3>
+        <h3><span class="icon">🛠️</span> Technical skills</h3>
         <ul class="skills-list">
-          <li><span class="dot"></span> Test unitaire & fonctionnel</li>
+          <li><span class="dot"></span> Unit and functional testing</li>
 
-          <li><span class="dot"></span> Développement d'API REST en Symfony 4+ avec Doctrine & PHP 7+</li>
-          <li><span class="dot"></span> Micro-services en Node.js & MongoDB</li>
-          <li><span class="dot"></span> Architecture et gestion de bases de données MySQL</li>
-          <li><span class="dot"></span> Intégration d'interfaces en Angular, React.js , Vue.js</li>
-          <li><span class="dot"></span> Programmation Orientée Objet & Modélisation UML</li>
-          <li><span class="dot"></span> Déploiement CI/CD avec Docker</li>
-          <li><span class="dot"></span> Intégration de WebServices & APIs externes</li>
-          <li><span class="dot"></span> Relation client & gestion des retours</li>
+          <li><span class="dot"></span> REST API development with Symfony 4+, Doctrine and PHP 7+</li>
+          <li><span class="dot"></span> Microservices with Node.js and MongoDB</li>
+          <li><span class="dot"></span> MySQL database design and administration</li>
+          <li><span class="dot"></span> Front-end development with Angular, React.js and Vue.js</li>
+          <li><span class="dot"></span> Object-oriented programming and UML modeling</li>
+          <li><span class="dot"></span> CI/CD deployment with Docker</li>
+          <li><span class="dot"></span> Web service and third-party API integration</li>
+          <li><span class="dot"></span> Client relations and feedback management</li>
         </ul>
       </div>
     </div>
@@ -125,7 +125,7 @@
   vertical-align: middle;
 }
 
-/* Version mobile : point un peu plus gros pour la visibilité */
+/* Mobile: slightly larger dot for visibility */
 @media (max-width: 600px) {
   .dot {
     width: 12px;

@@ -1,12 +1,12 @@
 <template>
   <section class="projects">
-    <h2>Mes Projets</h2>
-    <h3>Page en cours de construction</h3>
+    <h2>Projects</h2>
+    <h3>More projects coming soon</h3>
     <div v-for="project in projects" :key="project.title" class="project-card">
       <h3>{{ project.title }}</h3>
       <p>{{ project.description }}</p>
-      <p><strong>Technos :</strong> {{ project.technos }}</p>
-      <a :href="project.link" target="_blank">Voir le projet</a>
+      <p><strong>Tech stack:</strong> {{ project.technos }}</p>
+      <a :href="project.link" target="_blank">View project</a>
     </div>
   </section>
 </template>
@@ -15,13 +15,13 @@
 const projects = [
   {
     title: "Portfolio Vue.js",
-    description: "Mon propre portfolio réalisé avec Vue.js et Vite.",
+    description: "My personal portfolio, built with Vue.js and Vite.",
     technos: "Vue.js, Vite, CSS",
     link: "#"
   },
   {
     title: "Todo App",
-    description: "Application de gestion de tâches.",
+    description: "A task management application.",
     technos: "Vue.js, LocalStorage",
     link: "#"
   }
@@ -36,7 +36,7 @@ const projects = [
   background: linear-gradient(135deg, #f4f8fb 0%, #e8f6ef 100%);
   border-radius: 16px;
   box-shadow: 0 8px 32px rgba(60,60,60,0.08);
-  color: #232b2b; /* Texte foncé */
+  color: #232b2b; /* Dark text */
 }
 
 h2, h3 {
