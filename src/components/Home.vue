@@ -2,7 +2,14 @@
   <div id="top">
     <section class="hero wrap" aria-labelledby="hero-title">
       <div class="intro">
-        <h1 id="hero-title">Antoine Calmettes</h1>
+        <h1 id="hero-title" aria-label="Antoine Calmettes">
+          <span v-for="(word, w) in ['Antoine', 'Calmettes']" :key="word" class="word" aria-hidden="true"><span
+            v-for="(ch, i) in word"
+            :key="i"
+            class="ch"
+            :style="{ animationDelay: `${(w * 7 + i) * 45}ms` }"
+          >{{ ch }}</span></span>
+        </h1>
         <p class="lead">
           Full Stack Developer. I build REST APIs with Symfony and Node.js,
           and the Vue.js, React and Angular interfaces that use them.
@@ -13,19 +20,7 @@
         </div>
       </div>
 
-      <figure class="response" aria-label="My profile, shown as an API response">
-        <figcaption class="request">
-          <span class="verb">GET</span> /api/developers/antoine-calmettes
-        </figcaption>
-        <div class="status">200 OK</div>
-        <pre><code><span
-          v-for="(line, i) in jsonLines"
-          :key="i"
-          class="line"
-          :style="{ animationDelay: `${120 + i * 70}ms` }"
-        ><span class="indent">{{ line.indent }}</span><span v-if="line.key" class="k">"{{ line.key }}"</span><span v-if="line.key">: </span><span :class="line.type">{{ line.value }}</span><span>{{ line.comma ? ',' : '' }}</span>
-</span></code></pre>
-      </figure>
+      <ApiConsole />
     </section>
 
     <section id="about" class="section wrap" aria-labelledby="about-title">
@@ -89,6 +84,7 @@
 
 <script setup>
 import { ref } from 'vue'
+import ApiConsole from './ApiConsole.vue'
 
 const copied = ref(false)
 async function copyEmail() {
@@ -100,17 +96,6 @@ async function copyEmail() {
     window.location.href = 'mailto:antoine.calmettes.pro@gmail.com'
   }
 }
-
-const jsonLines = [
-  { indent: '', value: '{', type: 'p' },
-  { indent: '  ', key: 'name', value: '"Antoine Calmettes"', type: 's', comma: true },
-  { indent: '  ', key: 'role', value: '"Full Stack Developer"', type: 's', comma: true },
-  { indent: '  ', key: 'since', value: '2019', type: 'n', comma: true },
-  { indent: '  ', key: 'backend', value: '["Symfony", "PHP", "Node.js"]', type: 's', comma: true },
-  { indent: '  ', key: 'frontend', value: '["Vue.js", "React", "Angular"]', type: 's', comma: true },
-  { indent: '  ', key: 'location', value: '"France"', type: 's' },
-  { indent: '', value: '}', type: 'p' },
-]
 
 const skills = [
   {
@@ -157,6 +142,22 @@ h1 {
   letter-spacing: -0.035em;
   line-height: 0.95;
 }
+.word { display: block; }
+/* The name gains weight letter by letter, and each letter reacts to the pointer */
+.ch {
+  display: inline-block;
+  font-variation-settings: 'wght' 800;
+  animation: weigh 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  transition: font-variation-settings 0.5s ease, color 0.5s ease;
+}
+.ch:hover { font-variation-settings: 'wght' 250; color: var(--pine); transition-duration: 0.12s; }
+@keyframes weigh {
+  from { font-variation-settings: 'wght' 200; opacity: 0; transform: translateY(0.12em); }
+  to { font-variation-settings: 'wght' 800; opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ch { animation: none; transition: none; }
+}
 .lead {
   margin-top: 1.5rem;
   max-width: 34ch;
@@ -177,49 +178,6 @@ h1 {
 .btn.primary { background: var(--pine); border-color: var(--pine); color: var(--on-pine); }
 .btn.primary:hover { background: var(--pine-deep); border-color: var(--pine-deep); color: var(--on-pine); }
 
-/* API response panel: the one loud element */
-.response {
-  margin: 0;
-  background: var(--panel);
-  border: 1px solid color-mix(in srgb, var(--panel) 70%, var(--line));
-  color: #DCE8E2;
-  border-radius: 18px;
-  padding: 1.4rem 1.5rem 1.6rem;
-  font-family: var(--font-code);
-  font-size: clamp(0.78rem, 1.25vw, 0.92rem);
-  box-shadow: 0 30px 60px -30px rgba(18, 58, 46, 0.55);
-  min-width: 0;
-}
-.request { color: #fff; }
-.verb { color: var(--amber); font-weight: 500; margin-right: 0.4rem; }
-.status {
-  display: inline-block;
-  margin: 0.8rem 0 1rem;
-  padding: 0.1rem 0.55rem;
-  border-radius: 6px;
-  background: rgba(226, 163, 58, 0.16);
-  color: var(--amber);
-}
-pre { margin: 0; white-space: pre-wrap; line-height: 1.7; }
-/* Wrapped JSON lines hang under their key instead of the left edge */
-.indent { display: none; }
-.line:not(:first-child):not(:last-child) { padding-left: 4ch; text-indent: -2ch; }
-.line {
-  display: block;
-  opacity: 0;
-  animation: reveal 0.35s ease-out forwards;
-}
-.k { color: #9FD3BC; }
-.s { color: #F1E3C2; }
-.n { color: var(--amber); }
-.p { color: #DCE8E2; }
-@keyframes reveal {
-  from { opacity: 0; transform: translateX(-6px); }
-  to { opacity: 1; transform: none; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .line { opacity: 1; }
-}
 
 /* Sections: heading in a narrow left column, content on the right */
 .section {
@@ -306,6 +264,5 @@ pre { margin: 0; white-space: pre-wrap; line-height: 1.7; }
 }
 @media (max-width: 560px) {
   .skills { grid-template-columns: 1fr; gap: 1.75rem; }
-  .response { padding: 1.1rem 1rem 1.2rem; }
 }
 </style>
